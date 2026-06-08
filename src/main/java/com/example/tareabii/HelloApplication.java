@@ -3,6 +3,7 @@ package com.example.tareabii;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -29,42 +30,43 @@ public class HelloApplication extends Application {
 
         BorderPane root = new BorderPane();
 
-        root.setStyle("-fx-background-color: #FFF5F7;");
+        root.setStyle("-fx-background-color: linear-gradient(to bottom,#FFF8FA,#FFF0F5);");
 
-        Label titulo = new Label("ENCUESTA ESTUDIANTIL Y CALCULADORA");
+        Label titulo = new Label("✦ SISTEMA ESTUDIANTIL ✦");
 
-        titulo.setStyle(
-                "-fx-font-size: 24px;" +
-                        "-fx-font-weight: bold;" +
-                        "-fx-text-fill: #C67A9E;"
-        );
+        titulo.setStyle("-fx-font-size: 30px;" + "-fx-font-weight: bold;" + "-fx-text-fill: #D65A88;");
 
-        VBox cabecera = new VBox(titulo);
-        cabecera.setPadding(new Insets(15));
+        Label subtitulo = new Label("Encuesta + Calculos Matematicos | JavaFX");
+
+        subtitulo.setStyle("-fx-font-size: 16px;" + "-fx-text-fill: #B8860B;");
+
+        VBox cabecera = new VBox(10, titulo, subtitulo);
+        cabecera.setAlignment(Pos.CENTER);
+        cabecera.setPadding(new Insets(20));
 
         root.setTop(cabecera);
 
         VBox encuesta = crearEncuesta();
         VBox calculadora = crearCalculadora();
 
-        HBox centro = new HBox(20, encuesta, calculadora);
-        centro.setPadding(new Insets(15));
+        HBox centro = new HBox(25, encuesta, calculadora);
+        centro.setPadding(new Insets(20));
+
+        HBox.setHgrow(encuesta, Priority.ALWAYS);
+        HBox.setHgrow(calculadora, Priority.ALWAYS);
 
         root.setCenter(centro);
 
-        lblMensaje = new Label("Sistema listo");
+        lblMensaje = new Label("Sistema listo. Complete la encuesta.");
 
-        lblMensaje.setStyle(
-                "-fx-font-size: 14px;" +
-                        "-fx-text-fill: #A65C7B;" +
-                        "-fx-padding: 10;"
-        );
+        lblMensaje.setStyle("-fx-font-size:14px;" + "-fx-font-weight:bold;" + "-fx-text-fill:#B56576;" +
+                        "-fx-padding:12;");
 
         root.setBottom(lblMensaje);
 
-        Scene scene = new Scene(root, 900, 550);
+        Scene scene = new Scene(root, 1100, 700);
 
-        stage.setTitle("Tarea JavaFX");
+        stage.setTitle("Encuesta y Calculadora");
         stage.setScene(scene);
         stage.show();
     }
@@ -74,110 +76,109 @@ public class HelloApplication extends Application {
         txtNombre = new TextField();
         txtEdad = new TextField();
 
+        txtNombre.setPromptText("Ingrese su nombre");
+        txtEdad.setPromptText("Ingrese su edad");
+
+        estiloCampo(txtNombre);
+        estiloCampo(txtEdad);
+
         cmbCarrera = new ComboBox<>(
-                FXCollections.observableArrayList(
-                        "Sistemas",
-                        "Software",
-                        "Telecomunicaciones",
-                        "Electronica"
-                )
+                FXCollections.observableArrayList("Ingenieria en Sistemas", "Software",
+                        "Telecomunicaciones", "Electronica")
         );
+
+        cmbCarrera.setPromptText("Seleccione una carrera");
+
+        cmbCarrera.setStyle("-fx-background-color:#FFF0F5;" + "-fx-border-color:#F6B6C8;" +
+                        "-fx-border-radius:10;");
 
         lstMaterias = new ListView<>(
-                FXCollections.observableArrayList(
-                        "Programacion",
-                        "Bases de Datos",
-                        "Redes",
-                        "Matematicas"
-                )
+                FXCollections.observableArrayList("Programacion", "Bases de Datos", "Redes",
+                        "Matematicas", "Estadistica")
         );
 
-        lstMaterias.setPrefHeight(120);
+        lstMaterias.setPrefHeight(150);
 
         Button btnRegistrar = new Button("Registrar");
         Button btnLimpiar = new Button("Limpiar");
 
-        btnRegistrar.setStyle(
-                "-fx-background-color:#F8BBD0;" +
-                        "-fx-text-fill:white;" +
-                        "-fx-font-weight:bold;"
-        );
+        btnRegistrar.setStyle("-fx-background-color:#F9C5D5;" + "-fx-text-fill:#8B3A62;" +
+                        "-fx-font-weight:bold;" + "-fx-background-radius:12;");
 
-        btnLimpiar.setStyle(
-                "-fx-background-color:#E6C87A;" +
-                        "-fx-text-fill:white;" +
-                        "-fx-font-weight:bold;"
-        );
+        btnLimpiar.setStyle("-fx-background-color:#FBE7B2;" + "-fx-text-fill:#9C6B00;" +
+                        "-fx-font-weight:bold;" + "-fx-background-radius:12;");
 
         btnRegistrar.setOnAction(e -> registrar());
         btnLimpiar.setOnAction(e -> limpiarEncuesta());
 
         VBox panel = new VBox(
-                10,
-                new Label("Nombre"),
+                12,
+                new Label("Nombre completo"),
                 txtNombre,
                 new Label("Edad"),
                 txtEdad,
                 new Label("Carrera"),
                 cmbCarrera,
-                new Label("Materias Favoritas"),
+                new Label("Materias favoritas"),
                 lstMaterias,
                 btnRegistrar,
                 btnLimpiar
         );
 
-        panel.setPadding(new Insets(15));
+        panel.setPadding(new Insets(20));
 
-        panel.setStyle(
-                "-fx-background-color:#FFF0F5;" +
-                        "-fx-border-color:#E6C87A;" +
-                        "-fx-border-width:2;" +
-                        "-fx-border-radius:10;" +
-                        "-fx-background-radius:10;"
-        );
+        panel.setStyle("-fx-background-color:#FFF9FB;" + "-fx-border-color:#F2C879;" +
+                        "-fx-border-width:2;" + "-fx-border-radius:15;" + "-fx-background-radius:15;");
 
         return panel;
     }
 
     private VBox crearCalculadora() {
-
         txtNum1 = new TextField();
         txtNum2 = new TextField();
-
         txtResultado = new TextField();
+
+        estiloCampo(txtNum1);
+        estiloCampo(txtNum2);
+        estiloCampo(txtResultado);
+
         txtResultado.setEditable(false);
 
         cmbOperacion = new ComboBox<>(
-                FXCollections.observableArrayList(
-                        "Suma",
-                        "Resta",
-                        "Multiplicacion",
-                        "Division",
-                        "Promedio",
-                        "Potencia"
-                )
+                FXCollections.observableArrayList("Suma", "Resta", "Multiplicacion", "Division",
+                        "Promedio", "Potencia")
+        );
+
+        cmbOperacion.setPromptText("Seleccione operacion");
+
+        cmbOperacion.setStyle(
+                "-fx-background-color:#FFF0F5;" +
+                        "-fx-border-color:#F6B6C8;" +
+                        "-fx-border-radius:10;"
         );
 
         Button btnCalcular = new Button("Calcular");
         Button btnLimpiar = new Button("Limpiar");
 
         btnCalcular.setStyle(
-                "-fx-background-color:#F8BBD0;" +
-                        "-fx-text-fill:white;" +
-                        "-fx-font-weight:bold;"
+                "-fx-background-color:#F9C5D5;" +
+                        "-fx-text-fill:#8B3A62;" +
+                        "-fx-font-weight:bold;" +
+                        "-fx-background-radius:12;"
         );
 
         btnLimpiar.setStyle(
-                "-fx-background-color:#E6C87A;" +
-                        "-fx-text-fill:white;" +
-                        "-fx-font-weight:bold;"
+                "-fx-background-color:#FBE7B2;" +
+                        "-fx-text-fill:#9C6B00;" +
+                        "-fx-font-weight:bold;" +
+                        "-fx-background-radius:12;"
         );
 
         btnCalcular.setOnAction(e -> calcular());
         btnLimpiar.setOnAction(e -> limpiarCalculo());
 
         VBox panel = new VBox(
-                10,
+                12,
                 new Label("Numero 1"),
                 txtNum1,
                 new Label("Numero 2"),
@@ -190,27 +191,30 @@ public class HelloApplication extends Application {
                 btnLimpiar
         );
 
-        panel.setPadding(new Insets(15));
+        panel.setPadding(new Insets(20));
 
         panel.setStyle(
-                "-fx-background-color:#FFF0F5;" +
-                        "-fx-border-color:#E6C87A;" +
+                "-fx-background-color:#FFF9FB;" +
+                        "-fx-border-color:#F2C879;" +
                         "-fx-border-width:2;" +
-                        "-fx-border-radius:10;" +
-                        "-fx-background-radius:10;"
+                        "-fx-border-radius:15;" +
+                        "-fx-background-radius:15;"
         );
 
         return panel;
     }
 
-    private void registrar() {
+    private void estiloCampo(TextField campo) {
 
+        campo.setStyle("-fx-background-radius:10;" + "-fx-border-radius:10;" + "-fx-border-color:#F6B6C8;");
+    }
+
+    private void registrar() {
         String nombre = txtNombre.getText();
         String edad = txtEdad.getText();
+        String materia = lstMaterias.getSelectionModel().getSelectedItem();
 
-        lblMensaje.setText(
-                "Registro exitoso: " + nombre + " | Edad: " + edad
-        );
+        lblMensaje.setText("Registro: " + nombre + " | Edad: " + edad + " | Materia: " + materia);
     }
 
     private void calcular() {
@@ -219,10 +223,16 @@ public class HelloApplication extends Application {
 
             double n1 = Double.parseDouble(txtNum1.getText());
             double n2 = Double.parseDouble(txtNum2.getText());
-
             double resultado = 0;
 
-            switch (cmbOperacion.getValue()) {
+            String op = cmbOperacion.getValue();
+
+            if (op == null) {
+                lblMensaje.setText("Seleccione una operacion");
+                return;
+            }
+
+            switch (op) {
 
                 case "Suma":
                     resultado = n1 + n2;
@@ -255,35 +265,25 @@ public class HelloApplication extends Application {
                     break;
             }
 
-            txtResultado.setText(
-                    String.format("%.2f", resultado)
-            );
+            txtResultado.setText(String.format("%.2f", resultado));
 
-        } catch (Exception e) {
-
-            lblMensaje.setText(
-                    "Ingrese numeros validos"
-            );
+        } catch (NumberFormatException e) {
+            lblMensaje.setText("Ingrese numeros validos");
         }
     }
 
     private void limpiarEncuesta() {
-
         txtNombre.clear();
         txtEdad.clear();
         cmbCarrera.setValue(null);
-        lstMaterias.getSelectionModel().clearSelection();
-
         lblMensaje.setText("Encuesta limpiada");
     }
 
     private void limpiarCalculo() {
-
         txtNum1.clear();
         txtNum2.clear();
         txtResultado.clear();
         cmbOperacion.setValue(null);
-
         lblMensaje.setText("Calculadora limpiada");
     }
 
